@@ -5,18 +5,14 @@ project(TapeStop VERSION 1.0.0)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-if(DEFINED JUCE_PATH AND EXISTS "${JUCE_PATH}/CMakeLists.txt")
-    add_subdirectory("${JUCE_PATH}" "${CMAKE_BINARY_DIR}/JUCE")
-else()
-    include(FetchContent)
-    FetchContent_Declare(
-        JUCE
-        GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-        GIT_TAG 8.0.4
-        GIT_SHALLOW TRUE
-    )
-    FetchContent_MakeAvailable(JUCE)
-endif()
+include(FetchContent)
+FetchContent_Declare(
+    JUCE
+    GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+    GIT_TAG 8.0.4
+    GIT_SHALLOW TRUE
+)
+FetchContent_MakeAvailable(JUCE)
 
 juce_add_plugin(TapeStop
     COMPANY_NAME "M32 Producciones"
@@ -34,14 +30,14 @@ juce_add_plugin(TapeStop
 
 juce_add_binary_data(TapeStopAssets
     SOURCES
-        Resources/bg_plate.png
-        Resources/tape_reel.png
+        bg_plate.png
+        tape_reel.png
 )
 
 target_sources(TapeStop
     PRIVATE
-        Source/PluginProcessor.cpp
-        Source/PluginEditor.cpp
+        PluginProcessor.cpp
+        PluginEditor.cpp
 )
 
 target_compile_definitions(TapeStop
